@@ -75,8 +75,11 @@ nav a:hover{color:var(--ink)}
   font-family:var(--latin);color:var(--gold);letter-spacing:.5em;text-indent:.5em;
   font-size:clamp(.7rem,2.4vw,.9rem);margin-top:.6rem;text-transform:uppercase;
 }
-.hero .tag{margin:1.8rem auto 0;max-width:30em;color:var(--muted);font-family:var(--serif);font-size:1rem}
-.hero .place{margin-top:.9rem;font-size:.86rem;color:var(--gold-dim)}
+.hero .tag{margin:2.2rem auto 0;max-width:32em;color:var(--muted);font-family:var(--serif);font-size:1rem;line-height:2;letter-spacing:.16em}
+.hero .tag span{display:block}
+.hero .tag span+span{margin-top:1.6rem}
+.hero .tag span:first-child{color:#cfc6ae}
+.hero .place{margin-top:2.2rem;font-size:.86rem;color:var(--gold-dim)}
 .btn{
   display:inline-block;margin-top:2.2rem;padding:.8rem 2.6rem;
   border:1px solid var(--gold);color:var(--gold);background:transparent;
@@ -144,7 +147,9 @@ section{padding:clamp(3rem,8vw,5.5rem) 0}
 @media(max-width:560px){.frame{--fp:18px}.frame .corner{width:22px;height:22px;top:auto}.frame .corner.tl,.frame .corner.tr{top:3px}.frame .corner.bl,.frame .corner.br{bottom:3px}.frame .corner.tl,.frame .corner.bl{left:3px}.frame .corner.tr,.frame .corner.br{right:3px}}
 
 /* 占卜師 */
-.reader-intro{max-width:34em;margin:0 auto 2.4rem;text-align:center;font-family:var(--serif);color:var(--ink)}
+.reader-intro{max-width:34em;margin:0 auto 3.2rem;text-align:center;font-family:var(--serif);color:var(--ink);line-height:2.1;letter-spacing:.14em}
+.reader-intro .l1{display:block;margin-bottom:1.3rem}
+.reader-intro .l2{display:block;color:var(--muted);font-size:.95em}
 .reader-intro b{color:var(--gold);font-weight:600;letter-spacing:.2em}
 .method{text-align:center;padding:1.6rem 1rem 1.4rem}
 .method .glyph{font-family:var(--rune);color:var(--gold);font-size:1.5rem;line-height:1.5;min-height:2.2rem;letter-spacing:.1em}
@@ -353,7 +358,7 @@ footer .rune{font-family:var(--rune);color:var(--gold-dim);display:block;font-si
 
     <h1>低語森林</h1>
     <p class="latin">Whisperwood</p>
-    <p class="tag">把牌與符文的低語，翻成你聽得懂的話。<br>如果你也受夠了毒雞湯，<br>就來這片森林，聽聽內心的聲音吧。</p>
+    <p class="tag"><span>把牌義和符文的低語，<br>翻成可以理解的話。</span><span>如果你也受夠了毒雞湯⋯⋯<br>就來這片森林，聽聽內心的聲音吧。</span></p>
     <p class="place">巴哈姆特 ・ 穹頂皓天 ・ 第 1 區 ・ 皓天爐舍 1 號樓 66 號房</p>
     <a class="btn" href="#book">預約</a>
   </div>
@@ -381,7 +386,7 @@ footer .rune{font-family:var(--rune);color:var(--gold-dim);display:block;font-si
         <span class="rune" aria-hidden="true">ᛗ</span>
         <h2>占 卜 師</h2>
       </div>
-      <p class="reader-intro reveal">歡迎來到低語森林，我是<b>樂萬</b><br>心裡有放不下的事，就說給我聽聽吧ㅇㅅㅇ</p>
+      <p class="reader-intro reveal"><span class="l1">歡迎來到低語森林，我是<b>樂萬</b>。</span><span class="l2">你心裡有放不下的事嗎？<br>不妨在這裡稍坐一下。</span></p>
       <div class="grid4 reveal" id="methodGrid"><!-- JS 產生 --></div>
       <p class="reader-note reveal">預約時選擇一種占卜方式即可 ・ 牌陣與排法由樂萬依問題決定</p>
     </div>
