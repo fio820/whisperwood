@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>低語森林 Whisperwood ｜ 預約</title>
+<meta name="description" content="巴哈姆特・穹頂皓天 第1區 皓天爐舍 1號樓 66。林間的 RP 占卜小屋，線上預約。">
+<meta name="theme-color" content="#0d100e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230d100e' stroke='%23b9a063' stroke-width='1.5'/%3E%3Cpath d='M16 26V6M16 17L8 9M16 17l8-8' fill='none' stroke='%23b9a063' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Noto+Sans+Runic&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0d100e;
+  --bg-2:#131814;
+  --ink:#e9e3d3;
+  --muted:#a09d8d;
+  --gold:#b9a063;
+  --gold-dim:#7d6d44;
+  --moss:#6f8a69;
+  --line:rgba(185,160,99,.24);
+  --danger:#d98b7a;
+  --serif:"Noto Serif TC","Noto Serif CJK TC","Songti TC",serif;
+  --sans:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --latin:"Cinzel","Noto Serif TC",serif;
+  --rune:"Noto Sans Runic","Segoe UI Historic","Noto Sans Runic",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:
+    radial-gradient(1100px 600px at 50% -120px, rgba(111,138,105,.16), transparent 70%),
+    radial-gradient(800px 500px at 90% 60%, rgba(185,160,99,.05), transparent 70%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:300;
+  line-height:1.85;
+  letter-spacing:.04em;
+  min-height:100vh;
+}
+a{color:inherit}
+.wrap{width:min(1040px,100% - 2.5rem);margin-inline:auto}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- 頂部導覽 ---------- */
+header.top{
+  position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  background:rgba(13,16,14,.72);
+  border-bottom:1px solid var(--line);
+}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:54px}
+.brand{font-family:var(--serif);font-weight:600;letter-spacing:.3em;font-size:.95rem;text-decoration:none;color:var(--gold)}
+nav{display:flex;gap:1.6rem;font-size:.86rem}
+nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+nav a:hover{color:var(--ink)}
+@media(max-width:560px){nav{gap:1rem;font-size:.8rem}.brand{letter-spacing:.15em}}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;padding:clamp(3rem,9vw,6rem) 0 clamp(2rem,6vw,4rem)}
+.emblem{width:min(260px,62vw);aspect-ratio:1;margin:0 auto 1.8rem;display:block}
+.emblem .ring{transform-box:fill-box;transform-origin:center;animation:spin 140s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(2.3rem,8vw,3.8rem);letter-spacing:.38em;text-indent:.38em;
+  line-height:1.3;
+}
+.hero .latin{
+  font-family:var(--latin);color:var(--gold);letter-spacing:.5em;text-indent:.5em;
+  font-size:clamp(.7rem,2.4vw,.9rem);margin-top:.6rem;text-transform:uppercase;
+}
+.hero .tag{margin:1.8rem auto 0;max-width:30em;color:var(--muted);font-family:var(--serif);font-size:1rem}
+.hero .place{margin-top:.9rem;font-size:.86rem;color:var(--gold-dim)}
+.btn{
+  display:inline-block;margin-top:2.2rem;padding:.8rem 2.6rem;
+  border:1px solid var(--gold);color:var(--gold);background:transparent;
+  font:inherit;font-family:var(--serif);letter-spacing:.35em;text-indent:.35em;font-size:.95rem;
+  text-decoration:none;cursor:pointer;position:relative;
+  transition:background .25s,color .25s,box-shadow .25s;
+}
+.btn:hover{background:var(--gold);color:var(--bg);box-shadow:0 0 28px rgba(185,160,99,.28)}
+.btn:disabled{opacity:.45;cursor:not-allowed;background:transparent;color:var(--gold);box-shadow:none}
+.btn.ghost{margin-top:0;padding:.55rem 1.4rem;font-size:.82rem;letter-spacing:.2em;text-indent:.2em;border-color:var(--line);color:var(--muted)}
+.btn.ghost:hover{border-color:var(--gold);background:transparent;color:var(--ink);box-shadow:none}
+
+/* ---------- 編織分隔線 ---------- */
+.braid{display:block;width:100%;height:16px;margin:0 auto;opacity:.85}
+.braid.narrow{width:min(360px,70%)}
+
+/* ---------- 區塊 ---------- */
+section{padding:clamp(3rem,8vw,5.5rem) 0}
+.sec-head{text-align:center;margin-bottom:clamp(2rem,5vw,3rem)}
+.sec-head .rune{display:block;font-family:var(--rune);color:var(--gold);font-size:1.5rem;line-height:1;margin-bottom:.9rem;opacity:.9}
+.sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.5rem,4.5vw,2rem);letter-spacing:.35em;text-indent:.35em}
+.sec-head p{margin-top:.8rem;color:var(--muted);font-size:.92rem}
+
+/* ---------- 卡片 ---------- */
+.card{
+  position:relative;padding:2rem 1.6rem 1.8rem;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0));
+  transition:border-color .25s, box-shadow .25s, transform .25s;
+}
+.card::before,.card::after{
+  content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold);opacity:.7;
+}
+.card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.card::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+@media(max-width:780px){.grid3{grid-template-columns:1fr}}
+
+/* 價目 */
+.price-card{text-align:center;display:flex;flex-direction:column;align-items:center}
+.price-card:hover{border-color:var(--gold-dim);transform:translateY(-3px)}
+.price-card .q{font-family:var(--serif);font-size:1.25rem;letter-spacing:.4em;text-indent:.4em;color:var(--gold)}
+.price-card .big{font-family:var(--serif);font-weight:600;font-size:2.8rem;line-height:1.2;margin-top:1rem;letter-spacing:.02em}
+.price-card .big small{font-size:1rem;font-weight:400;margin-left:.3rem;color:var(--muted)}
+.price-card .gil{font-size:.8rem;color:var(--muted);letter-spacing:.12em}
+.price-card .desc{margin:1.1rem 0 .4rem;font-family:var(--serif);font-size:.95rem}
+.price-card .meta{font-size:.8rem;color:var(--moss);min-height:1.6em}
+.price-card .btn{margin-top:1.4rem}
+
+/* 須知 */
+.notes{list-style:none;padding:0;max-width:640px;margin-inline:auto;display:grid;gap:1.1rem}
+.notes li{display:grid;grid-template-columns:2rem 1fr;gap:.6rem;align-items:start;color:var(--ink)}
+.notes .r{font-family:var(--rune);color:var(--gold);line-height:1.9}
+.notes span.t{color:var(--muted)}
+
+/* ---------- 預約表單 ---------- */
+.book{max-width:760px;margin-inline:auto}
+.step{margin-bottom:2.2rem}
+.step > .label{
+  display:flex;align-items:baseline;gap:.8rem;margin-bottom:.9rem;
+  font-family:var(--serif);font-size:1.02rem;letter-spacing:.2em;
+}
+.step > .label i{font-style:normal;font-family:var(--latin);color:var(--gold);font-size:.9rem;letter-spacing:.1em}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opt .face{
+  display:block;padding:1rem .8rem;text-align:center;border:1px solid var(--line);
+  transition:border-color .2s,background .2s,box-shadow .2s;
+}
+.opt .face b{display:block;font-family:var(--serif);font-weight:600;font-size:1.05rem;letter-spacing:.25em;text-indent:.25em}
+.opt .face span{display:block;font-size:.82rem;color:var(--muted);margin-top:.15rem}
+.opt:hover .face{border-color:var(--gold-dim)}
+.opt input:checked + .face{border-color:var(--gold);background:rgba(185,160,99,.08);box-shadow:0 0 22px rgba(185,160,99,.12)}
+.opt input:focus-visible + .face{outline:2px solid var(--gold);outline-offset:3px}
+
+.dates{display:flex;gap:.6rem;overflow-x:auto;padding-bottom:.6rem;scrollbar-width:thin;scrollbar-color:var(--gold-dim) transparent}
+.date-btn,.time-btn{
+  font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);cursor:pointer;
+  transition:border-color .2s,background .2s,color .2s;
+}
+.date-btn{flex:0 0 auto;min-width:76px;padding:.7rem .5rem;text-align:center;line-height:1.35}
+.date-btn .m{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.15em}
+.date-btn .d{display:block;font-family:var(--latin);font-size:1.45rem}
+.date-btn .w{display:block;font-size:.76rem;color:var(--muted)}
+.times{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;min-height:2.6rem}
+.time-btn{padding:.55rem 1.3rem;font-family:var(--latin);font-size:1rem;letter-spacing:.12em}
+.date-btn:hover,.time-btn:hover{border-color:var(--gold-dim)}
+.date-btn[aria-pressed="true"],.time-btn[aria-pressed="true"]{border-color:var(--gold);background:rgba(185,160,99,.1)}
+.hint{font-size:.8rem;color:var(--muted);margin-top:.7rem}
+.empty{color:var(--muted);font-size:.9rem;padding:1.2rem;border:1px dashed var(--line);text-align:center}
+
+.field{display:block;margin-bottom:1.2rem}
+.field > span{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.4rem;letter-spacing:.12em}
+.field > span em{font-style:normal;color:var(--gold)}
+input[type=text],textarea{
+  width:100%;font:inherit;font-weight:300;color:var(--ink);letter-spacing:.04em;
+  background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:0;padding:.7rem .9rem;
+  transition:border-color .2s,background .2s;
+}
+input[type=text]::placeholder,textarea::placeholder{color:#6c6b60}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--gold);background:rgba(185,160,99,.05)}
+textarea{min-height:100px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.summary{
+  margin:1.6rem 0 1.4rem;padding:1rem 1.2rem;border-left:2px solid var(--gold);
+  background:rgba(185,160,99,.05);font-family:var(--serif);font-size:.95rem;
+}
+.summary .row{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.summary .row + .row{margin-top:.2rem}
+.summary .k{color:var(--muted)}
+.summary .total{color:var(--gold);font-weight:600}
+.err{color:var(--danger);font-size:.88rem;min-height:1.4em;margin-bottom:.6rem}
+.submit-row{text-align:center}
+.submit-row .btn{margin-top:0}
+
+.done{text-align:center;padding:2.4rem 1.6rem}
+.done h3{font-family:var(--serif);font-size:1.4rem;letter-spacing:.3em;text-indent:.3em;color:var(--gold);margin:.4rem 0 1rem}
+.done p{color:var(--muted);max-width:30em;margin-inline:auto}
+.done pre{
+  margin:1.4rem auto;max-width:26em;text-align:left;white-space:pre-wrap;word-break:break-word;
+  font:inherit;font-family:var(--serif);font-size:.92rem;padding:1rem 1.2rem;border:1px solid var(--line);background:rgba(255,255,255,.025);
+}
+.done .actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+
+/* ---------- 位置 ---------- */
+.loc{max-width:620px;margin-inline:auto;text-align:center}
+.loc .world{font-family:var(--serif);font-size:clamp(1.3rem,4vw,1.6rem);letter-spacing:.3em;text-indent:.3em}
+.loc .world i{font-style:normal;color:var(--gold);margin:0 .5em}
+.loc .addr{margin-top:.8rem;font-family:var(--serif);font-size:1.05rem;color:var(--ink)}
+.loc .addr b{font-weight:600;color:var(--gold)}
+.loc .btn{margin-top:1.4rem}
+
+footer{padding:2.5rem 0 3.5rem;text-align:center;color:#74736a;font-size:.74rem;line-height:1.9}
+footer .rune{font-family:var(--rune);color:var(--gold-dim);display:block;font-size:1.1rem;letter-spacing:.6em;margin-bottom:1rem}
+
+/* 捲入動畫（可關閉） */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .emblem .ring{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<!-- 編織紋樣（凱爾特辮結） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="braid" width="40" height="16" patternUnits="userSpaceOnUse">
+      <clipPath id="braidClip"><rect x="0" y="0" width="6" height="16"/><rect x="34" y="0" width="6" height="16"/></clipPath>
+      <g fill="none" stroke-linecap="butt">
+        <path d="M-1,8 C7,2 13,2 20,8 S33,14 41,8" style="stroke:var(--bg)" stroke-width="5.2"/>
+        <path d="M-1,8 C7,2 13,2 20,8 S33,14 41,8" style="stroke:var(--gold-dim)" stroke-width="2.2"/>
+        <path d="M-1,8 C7,14 13,14 20,8 S33,2 41,8" style="stroke:var(--bg)" stroke-width="5.2"/>
+        <path d="M-1,8 C7,14 13,14 20,8 S33,2 41,8" style="stroke:var(--gold)" stroke-width="2.2"/>
+        <g clip-path="url(#braidClip)">
+          <path d="M-1,8 C7,2 13,2 20,8 S33,14 41,8" style="stroke:var(--bg)" stroke-width="5.2"/>
+          <path d="M-1,8 C7,2 13,2 20,8 S33,14 41,8" style="stroke:var(--gold-dim)" stroke-width="2.2"/>
+        </g>
+      </g>
+    </pattern>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">低語森林</a>
+    <nav aria-label="主選單">
+      <a href="#price">價目</a>
+      <a href="#book">預約</a>
+      <a href="#where">位置</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ========== Hero ========== -->
+  <div class="hero wrap">
+    <svg class="emblem" viewBox="0 0 300 300" role="img" aria-label="符文圈與三旋渦徽記">
+      <defs>
+        <path id="runePath" d="M150,150 m-122,0 a122,122 0 1,1 244,0 a122,122 0 1,1 -244,0"/>
+      </defs>
+      <g class="ring">
+        <text font-family="Noto Sans Runic, Segoe UI Historic, sans-serif" font-size="19" fill="#b9a063" opacity=".9">
+          <textPath href="#runePath" textLength="760" lengthAdjust="spacing">ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ</textPath>
+        </text>
+      </g>
+      <circle cx="150" cy="150" r="141" fill="none" stroke="#b9a063" stroke-opacity=".55" stroke-width="1"/>
+      <circle cx="150" cy="150" r="104" fill="none" stroke="#b9a063" stroke-opacity=".55" stroke-width="1"/>
+      <circle cx="150" cy="150" r="98" fill="none" stroke="#7d6d44" stroke-opacity=".5" stroke-width=".6" stroke-dasharray="2 5"/>
+      <!-- 三旋渦 -->
+      <g transform="translate(150 150)" fill="none" stroke="#b9a063" stroke-width="3.2" stroke-linecap="round">
+        <g id="arm"><path d="M0,0 C2,-26 24,-52 50,-40 C70,-30 66,-2 46,-2 C32,-2 28,-18 38,-24"/></g>
+        <use href="#arm" transform="rotate(120)"/>
+        <use href="#arm" transform="rotate(240)"/>
+        <circle r="4" fill="#b9a063" stroke="none"/>
+      </g>
+    </svg>
+
+    <h1>低語森林</h1>
+    <p class="latin">Whisperwood</p>
+    <p class="tag">林間有風，萬物低語。<br>坐下來，把你想問的事，說給森林聽。</p>
+    <p class="place">巴哈姆特 ・ 穹頂皓天 ・ 第 1 區 ・ 皓天爐舍</p>
+    <a class="btn" href="#book">預約</a>
+  </div>
+
+  <svg class="braid narrow" aria-hidden="true"><rect width="100%" height="16" fill="url(#braid)"/></svg>
+
+  <!-- ========== 價目 ========== -->
+  <section id="price">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="rune" aria-hidden="true">ᚠ</span>
+        <h2>價 目</h2>
+        <p>以 Gil 計價，依題數選擇</p>
+      </div>
+      <div class="grid3 reveal" id="priceGrid"><!-- JS 產生 --></div>
+    </div>
+  </section>
+
+  <!-- ========== 預約 ========== -->
+  <section id="book" style="background:linear-gradient(180deg,transparent,rgba(255,255,255,.012) 20%,rgba(255,255,255,.012) 80%,transparent)">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="rune" aria-hidden="true">ᛞ</span>
+        <h2>預 約</h2>
+        <p>僅開放店主排定的時段 ・ 送出後由店主確認</p>
+      </div>
+
+      <div class="book reveal">
+        <form id="bookForm" class="card" novalidate>
+          <div class="step">
+            <div class="label"><i>I</i> 選擇題數</div>
+            <div class="opts" id="pkgOpts" role="radiogroup" aria-label="題數方案"></div>
+          </div>
+
+          <div class="step">
+            <div class="label"><i>II</i> 選擇時間</div>
+            <div class="dates" id="dates" aria-label="可預約日期"></div>
+            <div class="times" id="times" aria-live="polite"></div>
+            <p class="hint">所有時間皆為台灣時間（UTC+8）。沒有合適的日子，之後會再開放新的時段。</p>
+          </div>
+
+          <div class="step">
+            <div class="label"><i>III</i> 留下你的名字</div>
+            <div class="two">
+              <label class="field"><span>角色名稱 <em>*</em></span>
+                <input type="text" name="character" maxlength="40" autocomplete="off" placeholder="例：艾雷娜・晨星">
+              </label>
+              <label class="field"><span>所在伺服器</span>
+                <input type="text" name="world" maxlength="20" autocomplete="off" placeholder="例：巴哈姆特">
+              </label>
+            </div>
+            <label class="field"><span>聯絡方式 <em>*</em>（Discord / 巴哈姆特 / LINE 皆可）</span>
+              <input type="text" name="contact" maxlength="60" autocomplete="off" placeholder="店主確認時會用這個聯絡你">
+            </label>
+            <label class="field"><span>想問的方向（選填）</span>
+              <textarea name="note" maxlength="300" placeholder="可以先寫個大概，也可以留到當天再說。"></textarea>
+            </label>
+            <div class="hp" aria-hidden="true"><label>網站<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          </div>
+
+          <div class="summary" id="summary" aria-live="polite"></div>
+          <p class="err" id="err" role="alert"></p>
+          <div class="submit-row"><button class="btn" type="submit" id="submitBtn">送出預約申請</button></div>
+        </form>
+
+        <div id="done" class="card done" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="braid narrow" aria-hidden="true"><rect width="100%" height="16" fill="url(#braid)"/></svg>
+
+  <!-- ========== 位置 ========== -->
+  <section id="where">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="rune" aria-hidden="true">ᛟ</span>
+        <h2>位 置</h2>
+      </div>
+      <div class="loc reveal">
+        <p class="world">巴哈姆特<i>・</i>穹頂皓天</p>
+        <p class="addr">第 1 區　<b>皓天爐舍</b>　1 號樓　<b>66</b></p>
+        <button class="btn ghost" type="button" id="copyAddr" style="margin-top:1.4rem">複製地址</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 須知 ========== -->
+  <section id="rules" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="rune" aria-hidden="true">ᚨ</span>
+        <h2>須 知</h2>
+      </div>
+      <ul class="notes reveal">
+        <li><span class="r" aria-hidden="true">ᚨ</span><span class="t">預約送出後須經店主確認才算成立，確認結果會用你留下的聯絡方式回覆。</span></li>
+        <li><span class="r" aria-hidden="true">ᚨ</span><span class="t">所有時段由店主親自開放，一個時段一位客人，先送出者優先確認。</span></li>
+        <li><span class="r" aria-hidden="true">ᚨ</span><span class="t">費用以 Gil 於當天現場交易，請準時抵達。</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<svg class="braid" aria-hidden="true"><rect width="100%" height="16" fill="url(#braid)"/></svg>
+<footer>
+  <span class="rune" aria-hidden="true">ᚠ ᚢ ᚦ</span>
+  <div class="wrap">
+    低語森林　Whisperwood<br>
+    本站為玩家自製的 RP 同人網站，與 SQUARE ENIX 及遊戲官方無關。<br>
+    FINAL FANTASY is a registered trademark of Square Enix Holdings Co., Ltd.
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   ★ 設定區：你平常只需要改這裡 ★
+   ===================================================================== */
+const CONFIG = {
+
+  /* 方案（價格單位：Gil） */
+  packages: [
+    { id:'q1', name:'一題', questions:1, price:150000, blurb:'一個問題，一個清楚的回答。' },
+    { id:'q3', name:'三題', questions:3, price:300000, blurb:'三個問題，可以問得深一些。' },
+    { id:'q5', name:'五題', questions:5, price:650000, blurb:'五個問題，完整走過一趟。' },
+  ],
+
+  /* 開放時段（台灣時間）。格式："YYYY-MM-DD HH:MM"
+     ※ 如果你有填下面的 slotsCsvUrl，網站會優先讀 Google 試算表，這裡就只當備用。
+     ※ 以下為範例，請改成你自己的時間。 */
+  slots: [
+    '2026-12-04 20:00', '2026-12-04 21:30',
+    '2026-12-05 20:00', '2026-12-05 21:30',
+    '2026-12-11 20:00', '2026-12-11 21:30',
+    '2026-12-12 20:00', '2026-12-12 21:30',
+    '2026-12-18 20:00', '2026-12-18 21:30',
+    '2026-12-19 20:00', '2026-12-19 21:30',
+  ],
+
+  /* （選填）把 Google 試算表「發布到網路」→ CSV 後的網址貼這裡，
+     就能不用改程式、直接在試算表增減時段。欄位：date, time, status
+     status 填 taken / 已預約 / closed 的列不會顯示。詳見「設定說明」。 */
+  slotsCsvUrl: '',
+
+  /* 預約收件方式（三選一，都不填就是「複製預約訊息給店主」模式，也能正常使用） */
+
+  // A) Google 表單（推薦，免費，資料進試算表）
+  googleForm: {
+    action: '',            // 例：'https://docs.google.com/forms/d/e/XXXXXXXX/formResponse'
+    fields: {              // 每個問題對應的 entry.xxxxxx
+      package:   '',       // 方案
+      slot:      '',       // 預約時間
+      character: '',       // 角色名稱
+      world:     '',       // 伺服器
+      contact:   '',       // 聯絡方式
+      note:      '',       // 想問的方向
+    },
+  },
+
+  // B) Formspree（免費，預約會寄到你的信箱）
+  formspreeUrl: '',        // 例：'https://formspree.io/f/xxxxxxx'
+
+  /* 「複製訊息」模式時，提示客人把訊息傳給你的地方 */
+  ownerContactHint: '請將訊息傳給店主（遊戲內私訊或 Discord）',
+};
+/* ===================================================================== */
+
+(() => {
+  const $  = (s, el=document) => el.querySelector(s);
+  const el = (tag, props={}, ...kids) => {
+    const n = Object.assign(document.createElement(tag), props);
+    kids.forEach(k => n.append(k));
+    return n;
+  };
+  const fmt = n => n.toLocaleString('en-US');
+  const wan = n => `${n/10000}`;
+  const WEEK = ['日','一','二','三','四','五','六'];
+
+  const state = { pkg:null, date:null, time:null, slots:new Map() };
+  const basePerQ = CONFIG.packages[0].price / CONFIG.packages[0].questions;
+
+  /* ---------- 方案 ---------- */
+  function renderPackages(){
+    const grid = $('#priceGrid'), opts = $('#pkgOpts');
+    CONFIG.packages.forEach(p => {
+      const saved = basePerQ * p.questions - p.price;
+      const avg   = p.price / p.questions;
+      const meta  = p.questions === 1 ? ' ' : `每題約 ${wan(avg)} 萬 ・ 省 ${wan(saved)} 萬`;
+
+      const card = el('article', {className:'card price-card'},
+        el('div', {className:'q', textContent:p.name}),
+        (() => { const b = el('div', {className:'big', textContent:wan(p.price)}); b.append(el('small',{textContent:'萬'})); return b; })(),
+        el('div', {className:'gil', textContent:`${fmt(p.price)} Gil`}),
+        el('p',   {className:'desc', textContent:p.blurb}),
+        el('div', {className:'meta', textContent:meta}),
+        el('button', {className:'btn ghost', type:'button', textContent:'選擇', onclick:() => choosePkg(p.id, true)})
+      );
+      grid.append(card);
+
+      const input = el('input', {type:'radio', name:'pkg', value:p.id, onchange:() => choosePkg(p.id)});
+      const face  = el('span', {className:'face'},
+        el('b', {textContent:p.name}),
+        el('span', {textContent:`${wan(p.price)} 萬 Gil`})
+      );
+      opts.append(el('label', {className:'opt'}, input, face));
+    });
+  }
+  function choosePkg(id, scroll){
+    state.pkg = CONFIG.packages.find(p => p.id === id) || null;
+    document.querySelectorAll('input[name=pkg]').forEach(i => i.checked = (i.value === id));
+    updateSummary();
+    if (scroll) $('#book').scrollIntoView({behavior:'smooth'});
+  }
+
+  /* ---------- 時段 ---------- */
+  const twNow = () => new Date().toLocaleString('sv-SE', {timeZone:'Asia/Taipei'}).slice(0,16);
+
+  function ingest(list){
+    const now = twNow(), map = new Map();
+    list.forEach(s => {
+      const m = /^(\d{4}-\d{2}-\d{2})[ T](\d{1,2}):(\d{2})$/.exec(String(s).trim());
+      if (!m) return;
+      const date = m[1], time = `${m[2].padStart(2,'0')}:${m[3]}`;
+      if (`${date} ${time}` <= now) return;           // 已過去的時段不顯示
+      if (!map.has(date)) map.set(date, new Set());
+      map.get(date).add(time);
+    });
+    state.slots = new Map([...map.entries()].sort().map(([d,t]) => [d, [...t].sort()]));
+  }
+
+  function parseCsv(text){
+    const closed = /^(taken|closed|booked|x|已預約|已額滿|關閉)$/i;
+    return text.split(/\r?\n/).map(line => line.split(',').map(c => c.trim().replace(/^"|"$/g,'')))
+      .filter(c => /^\d{4}-\d{2}-\d{2}$/.test(c[0]||'') && /^\d{1,2}:\d{2}$/.test(c[1]||'') && !closed.test(c[2]||''))
+      .map(c => `${c[0]} ${c[1]}`);
+  }
+
+  async function loadSlots(){
+    let list = CONFIG.slots;
+    if (CONFIG.slotsCsvUrl){
+      try{
+        const url = CONFIG.slotsCsvUrl + (CONFIG.slotsCsvUrl.includes('?') ? '&' : '?') + 't=' + Date.now();
+        const res = await fetch(url, {cache:'no-store'});
+        if (!res.ok) throw new Error(res.status);
+        list = parseCsv(await res.text());
+      }catch(e){ console.warn('讀取試算表時段失敗，改用備用清單', e); }
+    }
+    ingest(list);
+    renderDates();
+  }
+
+  function renderDates(){
+    const box = $('#dates'), times = $('#times');
+    box.replaceChildren(); times.replaceChildren();
+    state.date = state.time = null;
+    if (!state.slots.size){
+      box.append(el('div', {className:'empty', textContent:'目前沒有開放的時段，請晚點再來看看。'}));
+      updateSummary(); return;
+    }
+    for (const [date] of state.slots){
+      const [y,m,d] = date.split('-').map(Number);
+      const w = WEEK[new Date(Date.UTC(y,m-1,d)).getUTCDay()];
+      const b = el('button', {type:'button', className:'date-btn', onclick:() => chooseDate(date)},
+        el('span', {className:'m', textContent:`${y}・${m} 月`}),
+        el('span', {className:'d', textContent:d}),
+        el('span', {className:'w', textContent:`週${w}`}));
+      b.dataset.date = date; b.setAttribute('aria-pressed','false');
+      box.append(b);
+    }
+    times.append(el('span', {className:'hint', textContent:'請先選擇日期'}));
+    updateSummary();
+  }
+
+  function chooseDate(date){
+    state.date = date; state.time = null;
+    document.querySelectorAll('.date-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.date === date)));
+    const times = $('#times'); times.replaceChildren();
+    state.slots.get(date).forEach(t => {
+      const b = el('button', {type:'button', className:'time-btn', textContent:t, onclick:() => chooseTime(t)});
+      b.setAttribute('aria-pressed','false');
+      times.append(b);
+    });
+    updateSummary();
+  }
+  function chooseTime(t){
+    state.time = t;
+    document.querySelectorAll('.time-btn').forEach(b => b.setAttribute('aria-pressed', String(b.textContent === t)));
+    updateSummary();
+  }
+
+  const slotLabel = () => {
+    if (!state.date || !state.time) return null;
+    const [y,m,d] = state.date.split('-').map(Number);
+    return `${m} 月 ${d} 日（${WEEK[new Date(Date.UTC(y,m-1,d)).getUTCDay()]}）${state.time}`;
+  };
+
+  function updateSummary(){
+    const s = $('#summary'); s.replaceChildren();
+    const row = (k, v, cls) => s.append(el('div', {className:'row'}, el('span',{className:'k',textContent:k}), el('span',{className:cls||'',textContent:v})));
+    row('方案', state.pkg ? `${state.pkg.name}` : '尚未選擇');
+    row('時間', slotLabel() || '尚未選擇');
+    row('費用', state.pkg ? `${fmt(state.pkg.price)} Gil` : '—', 'total');
+  }
+
+  /* ---------- 送出 ---------- */
+  const form = $('#bookForm'), errBox = $('#err'), done = $('#done');
+
+  function collect(){
+    const f = new FormData(form);
+    return {
+      pkg: state.pkg, slot: slotLabel(), slotRaw: state.date && state.time ? `${state.date} ${state.time}` : '',
+      character: (f.get('character')||'').trim(), world: (f.get('world')||'').trim(),
+      contact: (f.get('contact')||'').trim(), note: (f.get('note')||'').trim(),
+      trap: (f.get('website')||'').trim(),
+    };
+  }
+  function messageText(d){
+    return [
+      '【低語森林・預約申請】',
+      `方案：${d.pkg.name}（${fmt(d.pkg.price)} Gil）`,
+      `時間：${d.slot}（台灣時間）`,
+      `角色：${d.character}${d.world ? ' @ ' + d.world : ''}`,
+      `聯絡：${d.contact}`,
+      d.note ? `想問：${d.note}` : null,
+    ].filter(Boolean).join('\n');
+  }
+
+  async function send(d){
+    const g = CONFIG.googleForm;
+    if (g.action){
+      const body = new URLSearchParams();
+      const set = (k, v) => { if (g.fields[k]) body.set(g.fields[k], v); };
+      set('package', `${d.pkg.name}（${fmt(d.pkg.price)} Gil）`);
+      set('slot', d.slotRaw);
+      set('character', d.character); set('world', d.world);
+      set('contact', d.contact);     set('note', d.note);
+      await fetch(g.action, {method:'POST', mode:'no-cors', body});   // no-cors：無法讀回應，視為成功
+      return 'sent';
+    }
+    if (CONFIG.formspreeUrl){
+      const res = await fetch(CONFIG.formspreeUrl, {
+        method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'},
+        body: JSON.stringify({ 方案:`${d.pkg.name}（${fmt(d.pkg.price)} Gil）`, 時間:d.slotRaw, 角色:d.character, 伺服器:d.world, 聯絡:d.contact, 想問:d.note }),
+      });
+      if (!res.ok) throw new Error('formspree ' + res.status);
+      return 'sent';
+    }
+    return 'manual';
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    errBox.textContent = '';
+    const d = collect();
+    if (d.trap){ showDone(d, 'sent', true); return; }       // 蜜罐：機器人
+    const missing = [];
+    if (!d.pkg) missing.push('題數方案');
+    if (!d.slot) missing.push('日期與時間');
+    if (!d.character) missing.push('角色名稱');
+    if (!d.contact) missing.push('聯絡方式');
+    if (missing.length){ errBox.textContent = `還缺：${missing.join('、')}`; return; }
+
+    const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = '送出中…';
+    try{
+      const mode = await send(d);
+      showDone(d, mode);
+    }catch(err){
+      console.error(err);
+      errBox.textContent = '送出失敗，請稍後再試，或改為複製訊息直接傳給店主。';
+      showDone(d, 'manual', false, true);
+    }finally{
+      btn.disabled = false; btn.textContent = '送出預約申請';
+    }
+  });
+
+  function showDone(d, mode, fake, failed){
+    done.replaceChildren();
+    const msg = d.pkg && d.slot ? messageText(d) : '';
+    if (mode === 'sent'){
+      done.append(
+        el('h3', {textContent:'已收到你的申請'}),
+        el('p',  {textContent:`店主確認時段後，會透過「${d.contact}」聯絡你。確認前，這個時段尚不算保留。`}),
+        ...(msg ? [el('pre', {textContent:msg})] : [])
+      );
+    }else{
+      done.append(
+        el('h3', {textContent: failed ? '請改用訊息預約' : '還差最後一步'}),
+        el('p',  {textContent:`${CONFIG.ownerContactHint}，店主確認後預約才算成立。`}),
+        el('pre', {id:'msgPre', textContent:msg})
+      );
+    }
+    const actions = el('div', {className:'actions'});
+    if (msg) actions.append(el('button', {className:'btn ghost', type:'button', textContent:'複製預約訊息', onclick:ev => copy(msg, ev.target)}));
+    actions.append(el('button', {className:'btn ghost', type:'button', textContent:'重新預約', onclick:resetAll}));
+    done.append(actions);
+    form.hidden = true; done.hidden = false;
+    done.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  function resetAll(){
+    form.reset(); state.pkg = null; state.date = state.time = null; errBox.textContent = '';
+    done.hidden = true; form.hidden = false;
+    renderDates(); updateSummary();
+    $('#book').scrollIntoView({behavior:'smooth'});
+  }
+
+  /* ---------- 複製 ---------- */
+  async function copy(text, btn){
+    const old = btn.textContent;
+    try{ await navigator.clipboard.writeText(text); }
+    catch{
+      const ta = el('textarea', {value:text}); ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    btn.textContent = '已複製'; setTimeout(() => btn.textContent = old, 1600);
+  }
+  $('#copyAddr').addEventListener('click', e => copy('巴哈姆特 - 穹頂皓天 第1區 皓天爐舍 1號樓 66', e.target));
+
+  /* ---------- 捲入動畫 ---------- */
+  const io = 'IntersectionObserver' in window
+    ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.12})
+    : null;
+  document.querySelectorAll('.reveal').forEach(n => io ? io.observe(n) : n.classList.add('in'));
+
+  /* ---------- 啟動 ---------- */
+  renderPackages();
+  updateSummary();
+  loadSlots();
+})();
+</script>
+</body>
+</html>
