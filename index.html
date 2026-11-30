@@ -102,6 +102,8 @@ section{padding:clamp(3rem,8vw,5.5rem) 0}
 .sec-head .rune{display:block;font-family:var(--rune);color:var(--gold);font-size:1.5rem;line-height:1;margin-bottom:.9rem;opacity:.9}
 .sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.5rem,4.5vw,2rem);letter-spacing:.35em;text-indent:.35em}
 .sec-head p{margin-top:.8rem;color:var(--muted);font-size:.92rem}
+.sec-head p.trial{margin-top:.7rem;color:var(--gold);font-size:.8rem;letter-spacing:.4em;text-indent:.4em}
+.sec-head p.trial+p{margin-top:.5rem}
 
 /* ---------- 卡片 ---------- */
 .card{
@@ -368,7 +370,7 @@ footer .rune{font-family:var(--rune);color:var(--gold-dim);display:block;font-si
 
     <h1>低語森林</h1>
     <p class="latin">Whisperwood</p>
-    <p class="tag"><span>把牌義和符文的低語，<br>翻成可以理解的話。</span><span>如果你也受夠了毒雞湯⋯⋯<br>就來這片森林，聽聽內心的聲音吧。</span></p>
+    <p class="tag"><span>把牌義和符文的低語，<br>翻譯成可以理解的話。</span><span>如果你也受夠了毒雞湯⋯⋯<br>就來這片森林，聽聽內心的聲音吧。</span></p>
     <p class="place">巴哈姆特 ・ 穹頂皓天 ・ 第 1 區 ・ 皓天爐舍 1 號樓 66 號房</p>
     <a class="btn" href="#book">預約</a>
   </div>
@@ -408,6 +410,7 @@ footer .rune{font-family:var(--rune);color:var(--gold-dim);display:block;font-si
       <div class="sec-head reveal">
         <span class="rune" aria-hidden="true">ᚠ</span>
         <h2>價 目</h2>
+        <p class="trial">試營運價</p>
         <p>以 Gil 計價，依題數選擇</p>
       </div>
       <div class="grid3 reveal" id="priceGrid"><!-- JS 產生 --></div>
