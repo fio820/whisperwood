@@ -119,11 +119,29 @@ section{padding:clamp(3rem,8vw,5.5rem) 0}
 @media(max-width:420px){.grid4{grid-template-columns:1fr}}
 
 /* 小屋照片 */
-.frame{position:relative;border:1px solid var(--line);padding:10px 12px;background:rgba(255,255,255,.015)}
-.frame img{display:block;width:100%;height:auto;background:#1a1d18;border:1px solid rgba(185,160,99,.18)}
-.frame .vine{display:block;width:100%;height:22px;opacity:.9}
-.frame .vine.top{margin-bottom:8px}
-.frame .vine.bottom{margin-top:8px;transform:scaleY(-1)}
+.frame{
+  --fp:26px;
+  position:relative;padding:var(--fp);
+  background:linear-gradient(145deg,#231e14 0%,#12100b 45%,#1d1910 100%);
+  border:1px solid #7a6a42;
+  box-shadow:
+    0 18px 50px rgba(0,0,0,.45),
+    inset 0 0 0 1px #0b0a07,
+    inset 0 0 0 2px rgba(185,160,99,.38),
+    inset 0 0 0 calc(var(--fp) - 11px) #13100b,
+    inset 0 0 0 calc(var(--fp) - 10px) rgba(185,160,99,.3);
+}
+.frame img{
+  display:block;width:100%;height:auto;background:#1a1d18;
+  border:1px solid rgba(185,160,99,.7);
+  box-shadow:0 0 0 5px #0d0b08, 0 0 0 6px rgba(185,160,99,.42);
+}
+.frame .corner{position:absolute;width:30px;height:30px;color:#9a8650;pointer-events:none}
+.frame .corner.tl{top:5px;left:5px}
+.frame .corner.tr{top:5px;right:5px;transform:scaleX(-1)}
+.frame .corner.bl{bottom:5px;left:5px;transform:scaleY(-1)}
+.frame .corner.br{bottom:5px;right:5px;transform:scale(-1,-1)}
+@media(max-width:560px){.frame{--fp:18px}.frame .corner{width:22px;height:22px;top:auto}.frame .corner.tl,.frame .corner.tr{top:3px}.frame .corner.bl,.frame .corner.br{bottom:3px}.frame .corner.tl,.frame .corner.bl{left:3px}.frame .corner.tr,.frame .corner.br{right:3px}}
 
 /* 占卜師 */
 .reader-intro{max-width:34em;margin:0 auto 2.4rem;text-align:center;font-family:var(--serif);color:var(--ink)}
@@ -270,16 +288,13 @@ footer .rune{font-family:var(--rune);color:var(--gold-dim);display:block;font-si
         </g>
       </g>
     </pattern>
-    <pattern id="vine" width="56" height="22" patternUnits="userSpaceOnUse">
-      <path d="M-1,11 C9,3 19,3 28,11 S47,19 57,11" fill="none" style="stroke:var(--gold-dim)" stroke-width="1.3" stroke-linecap="round"/>
-      <g style="fill:var(--moss)" opacity=".85">
-        <path transform="translate(15,6.4) rotate(-52)" d="M0,0 Q4,-3.4 8.5,0 Q4,3.4 0,0Z"/>
-        <path transform="translate(15,6.4) rotate(-130)" d="M0,0 Q3.4,-2.8 7,0 Q3.4,2.8 0,0Z"/>
-        <path transform="translate(43,15.6) rotate(128)" d="M0,0 Q4,-3.4 8.5,0 Q4,3.4 0,0Z"/>
-        <path transform="translate(43,15.6) rotate(50)" d="M0,0 Q3.4,-2.8 7,0 Q3.4,2.8 0,0Z"/>
+    <symbol id="corner" viewBox="0 0 32 32">
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M1.5 31V11A9.5 9.5 0 0 1 11 1.5H31"/>
+        <path d="M7 31V15A8 8 0 0 1 15 7H31" opacity=".55"/>
       </g>
-      <g style="fill:var(--gold-dim)"><circle cx="28" cy="11" r="1.5"/><circle cx="0" cy="11" r="1.5"/></g>
-    </pattern>
+      <circle cx="5.2" cy="5.2" r="2.1" fill="currentColor"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -338,7 +353,7 @@ footer .rune{font-family:var(--rune);color:var(--gold-dim);display:block;font-si
 
     <h1>低語森林</h1>
     <p class="latin">Whisperwood</p>
-    <p class="tag">林間有風，萬物低語。<br>坐下來，把你想問的事，說給森林聽。</p>
+    <p class="tag">把牌與符文的低語，翻成你聽得懂的話。<br>如果你也受夠了毒雞湯，<br>就來這片森林，聽聽內心的聲音吧。</p>
     <p class="place">巴哈姆特 ・ 穹頂皓天 ・ 第 1 區 ・ 皓天爐舍 1 號樓 66 號房</p>
     <a class="btn" href="#book">預約</a>
   </div>
@@ -349,10 +364,12 @@ footer .rune{font-family:var(--rune);color:var(--gold-dim);display:block;font-si
   <section id="house" style="padding-bottom:0">
     <div class="wrap">
       <figure class="frame reveal">
-        <svg class="vine top" aria-hidden="true"><rect width="100%" height="22" fill="url(#vine)"/></svg>
+        <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
         <img src="assets/house.jpg" width="1600" height="766" loading="lazy" decoding="async"
              alt="低語森林的室內：壁爐、滿牆藏書、藤蔓與懸掛的星月吊燈">
-        <svg class="vine bottom" aria-hidden="true"><rect width="100%" height="22" fill="url(#vine)"/></svg>
       </figure>
     </div>
   </section>
@@ -364,7 +381,7 @@ footer .rune{font-family:var(--rune);color:var(--gold-dim);display:block;font-si
         <span class="rune" aria-hidden="true">ᛗ</span>
         <h2>占 卜 師</h2>
       </div>
-      <p class="reader-intro reveal">歡迎來到低語森林，我是<b>樂萬</b>！<br>心裡有放不下的事，就說給我聽聽吧，我們一起看看森林怎麼回答。</p>
+      <p class="reader-intro reveal">歡迎來到低語森林，我是<b>樂萬</b><br>心裡有放不下的事，就說給我聽聽吧ㅇㅅㅇ</p>
       <div class="grid4 reveal" id="methodGrid"><!-- JS 產生 --></div>
       <p class="reader-note reveal">預約時選擇一種占卜方式即可 ・ 牌陣與排法由樂萬依問題決定</p>
     </div>
@@ -388,7 +405,6 @@ footer .rune{font-family:var(--rune);color:var(--gold-dim);display:block;font-si
       <div class="sec-head reveal">
         <span class="rune" aria-hidden="true">ᛞ</span>
         <h2>預 約</h2>
-        <p>僅開放樂萬排定的時段 ・ 送出後由樂萬確認</p>
       </div>
 
       <div class="book reveal">
@@ -415,7 +431,7 @@ footer .rune{font-family:var(--rune);color:var(--gold-dim);display:block;font-si
             <div class="label"><i>IV</i> 留下你的名字</div>
             <div class="two">
               <label class="field"><span>角色名稱 <em>*</em></span>
-                <input type="text" name="character" maxlength="40" autocomplete="off" placeholder="例：艾雷娜・晨星">
+                <input type="text" name="character" maxlength="40" autocomplete="off" placeholder="例：樂萬">
               </label>
               <label class="field"><span>所在伺服器</span>
                 <input type="text" name="world" maxlength="20" autocomplete="off" placeholder="例：巴哈姆特">
