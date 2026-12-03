@@ -158,8 +158,10 @@ section{padding:clamp(3rem,8vw,5.5rem) 0}
 .method{text-align:center;padding:2rem clamp(1.3rem,3vw,2.2rem) 1.9rem}
 .method .mdesc{margin-top:1.4rem;padding-top:1.3rem;text-align:left;position:relative}
 .method .mdesc::before{content:"";position:absolute;top:0;left:50%;width:2.4rem;height:1px;margin-left:-1.2rem;background:var(--gold-dim)}
-.method dt{font-size:.72rem;letter-spacing:.3em;color:var(--gold);margin-top:.2rem}
-.method dd{margin:.35rem 0 1rem;font-size:.9rem;line-height:1.95;color:rgba(233,228,214,.74);letter-spacing:.04em;text-align:justify}
+.method dt{display:flex;align-items:center;gap:.8rem;font-family:var(--serif);font-weight:600;font-size:1.05rem;letter-spacing:.25em;color:var(--gold);margin-top:.2rem}
+.method dt::before{content:"";width:.34rem;height:.34rem;background:var(--gold);transform:rotate(45deg);flex:none}
+.method dt::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent)}
+.method dd{margin:.6rem 0 1.5rem;font-size:.9rem;line-height:1.95;color:rgba(233,228,214,.74);letter-spacing:.04em;text-align:justify}
 .method dd:last-child{margin-bottom:0}
 .method .glyph{font-family:var(--rune);color:var(--gold);font-size:1.5rem;line-height:1.5;min-height:2.2rem;letter-spacing:.1em}
 .method .glyph.ogham{font-family:var(--ogham)}
