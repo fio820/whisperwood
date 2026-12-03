@@ -153,14 +153,20 @@ section{padding:clamp(3rem,8vw,5.5rem) 0}
 .reader-intro .l1{display:block;margin-bottom:1.3rem}
 .reader-intro .l2{display:block;color:var(--muted);font-size:.95em}
 .reader-intro b{color:var(--gold);font-weight:600;letter-spacing:.2em}
-.method{text-align:center;padding:1.6rem 1rem 1.4rem}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.method{text-align:center;padding:2rem clamp(1.3rem,3vw,2.2rem) 1.9rem}
+.method .mdesc{margin-top:1.4rem;padding-top:1.3rem;text-align:left;position:relative}
+.method .mdesc::before{content:"";position:absolute;top:0;left:50%;width:2.4rem;height:1px;margin-left:-1.2rem;background:var(--gold-dim)}
+.method dt{font-size:.72rem;letter-spacing:.3em;color:var(--gold);margin-top:.2rem}
+.method dd{margin:.35rem 0 1rem;font-size:.9rem;line-height:1.95;color:rgba(233,228,214,.74);letter-spacing:.04em;text-align:justify}
+.method dd:last-child{margin-bottom:0}
 .method .glyph{font-family:var(--rune);color:var(--gold);font-size:1.5rem;line-height:1.5;min-height:2.2rem;letter-spacing:.1em}
 .method .glyph.ogham{font-family:var(--ogham)}
 .method .glyph.sym{font-family:var(--sym)}
 .method .glyph.num{font-family:var(--latin);font-size:1.25rem}
 .method h3{font-family:var(--serif);font-weight:600;font-size:1.05rem;letter-spacing:.25em;text-indent:.25em;margin-top:.5rem}
 .method .en{font-family:var(--latin);font-size:.66rem;letter-spacing:.2em;color:var(--gold-dim);text-transform:uppercase;margin-top:.1rem}
-.method p{margin-top:.8rem;font-size:.86rem;color:var(--muted);line-height:1.75}
 .reader-note{text-align:center;margin-top:1.8rem;font-size:.86rem;color:var(--moss)}
 
 /* 價目 */
@@ -399,7 +405,7 @@ footer .rune{font-family:var(--rune);color:var(--gold-dim);display:block;font-si
         <h2>占 卜 師</h2>
       </div>
       <p class="reader-intro reveal"><span class="l1">歡迎來到低語森林，我是<b>樂萬</b>。</span><span class="l2">你心裡有放不下的事嗎？<br>不妨在這裡稍坐一下。</span></p>
-      <div class="grid4 reveal" id="methodGrid"><!-- JS 產生 --></div>
+      <div class="grid2 reveal" id="methodGrid"><!-- JS 產生 --></div>
       <p class="reader-note reveal">預約時選擇一種占卜方式即可 ・ 牌陣與排法由樂萬依問題決定</p>
     </div>
   </section>
@@ -521,13 +527,17 @@ const CONFIG = {
   /* 占卜方式（客人二選一…四選一，牌陣由占卜師決定） */
   methods: [
     { id:'tarot', name:'偉特塔羅', en:'Rider–Waite Tarot', glyph:'XVII',   gclass:'num',
-      desc:'七十八張牌，以圖像與象徵說出事情的來龍去脈。' },
+      feature:'較常聽見的一種占卜系統。畫面豐富，擅長拆解事件前因後果、潛意識和人際糾葛，細節完整。',
+      fit:'適合習慣透過圖像聯想、需要完整情境說明才能安心的性格。' },
     { id:'rune',  name:'盧恩符文', en:'Elder Futhark',     glyph:'ᚠ ᚢ ᚦ',  gclass:'',
-      desc:'二十四枚古北歐符文，在抽取之間見到指引。' },
+      feature:'源自北歐的失傳語言，現今部分薩滿占卜用的古老符號。講究因果與行動力，指引直白、銳利、一針見血，專注眼下局勢。',
+      fit:'適合抗壓性高、不想聽溫情安慰，直接獲取結論的實幹型人格。' },
     { id:'ogham', name:'歐甘樹文', en:'Ogham',             glyph:'᚛ᚁᚂᚃ᚜', gclass:'ogham',
-      desc:'凱爾特的樹之文字，每個符號都對應一種樹。' },
+      feature:'古凱爾特的聖樹字母，把季節更迭跟樹木特性轉化樹語。著重在能量扎根、時機成熟與自我對話。',
+      fit:'適合有耐心、內向自省，看重成長節奏的思考者。' },
     { id:'dice',  name:'占星骰',   en:'Astrology Dice',    glyph:'☉ ☽ ♄',  gclass:'sym',
-      desc:'以行星、星座、宮位三種骰子，組成答案。' },
+      feature:'由「行星、星座、宮位」三顆骰子組成，快速鎖定什麼能量、以什麼姿態、發生在生活的哪個領域。',
+      fit:'適合思維敏捷、喜歡系統化拆解問題，或是針對日常具體事件做決策的行動派。' },
   ],
 
   /* 開放日期（台灣時間）與每天可預約的範圍 */
@@ -574,7 +584,9 @@ const CONFIG = {
         el('div', {className:`glyph ${m.gclass}`, textContent:m.glyph, ariaHidden:'true'}),
         el('h3',  {textContent:m.name}),
         el('div', {className:'en', textContent:m.en}),
-        el('p',   {textContent:m.desc})
+        el('dl',  {className:'mdesc'},
+          el('dt', {textContent:'特色'}),     el('dd', {textContent:m.feature}),
+          el('dt', {textContent:'適合性格'}), el('dd', {textContent:m.fit}))
       ));
       const input = el('input', {type:'radio', name:'method', value:m.id, onchange:() => { state.method = m; updateSummary(); }});
       opts.append(el('label', {className:'opt'}, input,
